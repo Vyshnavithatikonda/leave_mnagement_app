@@ -1,0 +1,22 @@
+<h2 class="page-title">Leave Requests</h2>
+
+<div class="leave-container">
+  <div class="leave-card" *ngFor="let leave of leaves$ | async">
+    <a [routerLink]="['/leaves', leave.id]" class="leave-row">
+
+      <div class="leave-info">
+        <h3>{{ leave.employeeName }}</h3>
+        <p class="leave-type">{{ leave.leaveType }}</p>
+      </div>
+
+      <span
+        class="status"
+        [class.pending]="leave.status === 'PENDING'"
+        [class.approved]="leave.status === 'APPROVED'"
+        [class.rejected]="leave.status === 'REJECTED'">
+        {{ leave.status }}
+      </span>
+
+    </a>
+  </div>
+</div>

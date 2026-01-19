@@ -1,0 +1,103 @@
+/* Page title */
+.page-title {
+  margin-bottom: 24px;
+  font-size: 24px;
+}
+
+/* Container */
+.leave-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 700px;
+}
+
+/* Card */
+.leave-card {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.leave-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+}
+
+/* Row */
+.leave-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 26px;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Left side */
+.leave-info h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #1f2937;
+}
+
+.leave-type {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* Status badge */
+.status {
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Status colors */
+.status.pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status.approved {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status.rejected {
+  background: #f8d7da;
+  color: #721c24;
+}
+@media (max-width: 768px) {
+  .leave-container {
+    max-width: 100%;
+  }
+
+  .leave-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .status-badge {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .leave-card {
+    border-radius: 12px;
+  }
+
+  .leave-row {
+    padding: 18px;
+  }
+
+  .leave-left h3 {
+    font-size: 16px;
+  }
+}

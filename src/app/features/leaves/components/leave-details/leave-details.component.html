@@ -1,0 +1,78 @@
+<h2 class="page-title">Leave Details</h2>
+
+<div *ngIf="leave$ | async as leave; else noData" class="details-container">
+
+  <div class="details-card">
+
+    <!-- Header -->
+    <div class="details-header">
+      <div class="details-left">
+        <h3>{{ leave.employeeName }}</h3>
+        <p class="leave-type">{{ leave.leaveType }}</p>
+      </div>
+
+      <span
+        class="status-badge"
+        [class.pending]="leave.status === 'PENDING'"
+        [class.approved]="leave.status === 'APPROVED'"
+        [class.rejected]="leave.status === 'REJECTED'">
+        {{ leave.status }}
+      </span>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button
+        (click)="switchTab('details')"
+        [class.active]="activeTab() === 'details'">
+        Details
+      </button>
+
+      <button
+        (click)="switchTab('history')"
+        [class.active]="activeTab() === 'history'">
+        History
+      </button>
+    </div>
+
+    <!-- Details Tab -->
+    <div *ngIf="activeTab() === 'details'" class="details-body">
+
+      <div class="row">
+        <span>From</span>
+        <strong>{{ leave.fromDate }}</strong>
+      </div>
+
+      <div class="row">
+        <span>To</span>
+        <strong>{{ leave.toDate }}</strong>
+      </div>
+
+      <div *ngIf="leave.status === 'PENDING'" class="actions">
+        <button class="approve-btn" (click)="approve(leave.id)">
+          Approve
+        </button>
+        <button class="reject-btn" (click)="reject(leave.id)">
+          Reject
+        </button>
+      </div>
+
+      <div *ngIf="leave.status !== 'PENDING'" class="info-box">
+        This leave has already been {{ leave.status.toLowerCase() }}.
+      </div>
+
+    </div>
+
+    <!-- History Tab -->
+    <div *ngIf="activeTab() === 'history'" class="details-body muted">
+      Leave history will be displayed here.
+    </div>
+
+    <a routerLink="/" class="back-link">← Back to list</a>
+
+  </div>
+</div>
+
+<ng-template #noData>
+  <p>No leave found</p>
+</ng-template>
